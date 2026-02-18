@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: #000;
+            padding: 15px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff4d00;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .nav-links li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 2px;
+            background: #ff4d00;
+            transition: 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #ff4d00;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            font-size: 26px;
+            cursor: pointer;
+            color: white;
+            display: none;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            padding-top: 120px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1558611848-73f7eb4001ab");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .hero-btn {
+            padding: 14px 30px;
+            background: #ff4d00;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            background: #ff6600;
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(255, 77, 0, 0.5);
+        }
+
+        /* ================= ABOUT SECTION ================= */
+
+        .about {
+            padding: 100px 8%;
+            background: #111;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ff4d00;
+        }
+
+        .about-content p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            background: #1a1a1a;
+            padding: 12px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            background: #ff4d00;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ================= SERVICES SECTION ================= */
+
+        .services {
+            padding: 100px 8%;
+            background: #0f0f0f;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #ff4d00;
+        }
+
+        .services-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 12px;
+        }
+
+        .service-content p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Hover Effects */
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-card:hover .service-content {
+            background: #ff4d00;
+        }
+
+        .service-card:hover p {
+            color: white;
+        }
+
+        /* ================= TRANSFORMATION SECTION ================= */
+
+        .transformation {
+            padding: 100px 8%;
+            background: #111;
+            text-align: center;
+        }
+
+        .transform-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .transform-card {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .transform-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .transform-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media(max-width:992px) {
+            .transform-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+            .transform-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================= STATS SECTION ================= */
+        .stats-section {
+            padding: 100px 8%;
+            background: #000;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* Desktop: 4 Columns */
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            background: #0d0d0d;
+            padding: 40px 20px;
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: #ff4d00;
+            background: #111;
+        }
+
+        .stat-item h2 {
+            font-size: 45px;
+            color: #ff4d00;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Running Line Animation --- */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .running-line {
+            width: 0%;
+            /* Start state */
+            height: 100%;
+            background: #ff4d00;
+            box-shadow: 0 0 10px #ff4d00;
+            transition: width 2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        /* --- Responsive Media Queries --- */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* Tablets: 2 Columns */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-section {
+                padding: 60px 5%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                /* Mobile: 1 Column */
+            }
+
+            .stat-item h2 {
+                font-size: 35px;
+            }
+        }
+
+
+        /* ================= PRICING SECTION ================= */
+        .pricing {
+            padding: 100px 8%;
+            background: #0f0f0f;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: #161616;
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            transition: 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #ff4d00;
+            transform: scale(1.05);
+            background: #1a1a1a;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4d00;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .price {
+            font-size: 45px;
+            font-weight: 800;
+            color: #ff4d00;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: #888;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: #ccc;
+            font-size: 15px;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: #ff4d00;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .pricing-btn {
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            background: transparent;
+            border: 1px solid #ff4d00;
+            color: #ff4d00;
+        }
+
+        .pricing-card.popular .pricing-btn,
+        .pricing-btn:hover {
+            background: #ff4d00;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        /* ================= FIXED RESPONSIVE GLASS CTA ================= */
+        .cta-wrapper {
+            width: 100%;
+            padding: 60px 20px;
+            /* Mobile friendly padding */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            /* Width fix */
+        }
+
+        .cta-glass-box {
+            width: 100%;
+            max-width: 1000px;
+            /* Desktop max width */
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 60px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-sizing: border-box;
+            /* Border-box is life saver */
+        }
+
+        .cta-glass-box h2 {
+            font-size: clamp(24px, 6vw, 45px);
+            /* Responsive Font */
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .cta-glass-box p {
+            font-size: clamp(14px, 3vw, 18px);
+            /* Responsive Font */
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-glass-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff4d00;
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            transition: 0.3s ease;
+            border: 2px solid #ff4d00;
+        }
+
+        .cta-glass-btn:hover {
+            background: transparent;
+            border-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* --- Mobile Fixes (Strictly for small screens) --- */
+        @media (max-width: 768px) {
+            .cta-wrapper {
+                background-attachment: scroll;
+                /* Mobile smooth scroll fix */
+                padding: 40px 15px;
+            }
+
+            .cta-glass-box {
+                padding: 40px 15px;
+                border-radius: 20px;
+            }
+
+            .cta-glass-btn {
+                width: 100%;
+                /* Mobile pe easy click */
+                max-width: 300px;
+            }
+        }
+
+        /* ================= ULTIMATE RESPONSIVE FOOTER ================= */
+        footer {
+            background: #000;
+            padding: 60px 5% 30px;
+            /* Mobile friendly padding */
+            border-top: 1px solid #1a1a1a;
+            width: 100%;
+            box-sizing: border-box !important;
+        }
+
+        .footer-container {
+            display: grid;
+            /* Yeh grid apne aap columns adjust karega bina design tode */
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-box {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-box h3 {
+            color: #ff4d00;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .footer-box p,
+        .footer-box li {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            background: #111;
+            border: 1px solid #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ff4d00;
+            border-color: #ff4d00;
+            transform: translateY(-3px);
+        }
+
+        /* Developer Credit Bar */
+        .footer-bottom {
+            border-top: 1px solid #111;
+            padding-top: 25px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .dev-credit {
+            color: #ff4d00;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #111;
+            border: 1px solid #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 18px;
+            /* Icon size */
+            transition: 0.4s all ease;
+        }
+
+        .social-links a:hover {
+            background: #ff4d00;
+            color: #fff;
+            border-color: #ff4d00;
+            transform: translateY(-5px) rotate(360deg);
+            /* Mast rotation effect */
+            box-shadow: 0 5px 15px rgba(255, 77, 0, 0.4);
+        }
+
+        /* --- THE FIX FOR MOBILE --- */
+        @media (max-width: 768px) {
+            footer {
+                padding: 50px 20px 20px;
+                text-align: center;
+                /* Mobile par sab center mein set ho jayega */
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                /* Mobile par ek ke niche ek */
+                gap: 40px;
+            }
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: #fff;
+            color: #000;
+            padding: 20px;
+            transition: 0.4s ease;
+            z-index: 2000;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar .close-btn {
+            text-align: right;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .sidebar ul li {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #000;
+            transition: 0.3s ease;
+        }
+
+        .sidebar ul li a:hover {
+            color: #ff4d00;
+            padding-left: 8px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:992px) {
+            .services-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .services-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================= GLOBAL RESPONSIVE FIX ================= */
+
+        /* Large Screens */
+        @media (min-width:1400px) {
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+        }
+
+        /* Laptop */
+        @media (max-width:1200px) {
+            .about-container {
+                gap: 40px;
+            }
+
+            .services-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tablet */
+        @media (max-width:992px) {
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image img {
+                max-width: 100%;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .services-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width:768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-btn {
+                padding: 12px 22px;
+                font-size: 14px;
+            }
+
+            .about {
+                padding: 70px 5%;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                padding: 70px 5%;
+            }
+
+            .services-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        /* Small Mobile (iPhone SE etc) */
+        @media (max-width:480px) {
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">FITNESS PRO</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Gyms</a></li>
+            <li><a href="#">Health Stream</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="menu-toggle" onclick="openMenu()">☰</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Body in 90 Days</h1>
+            <p>Join Indore’s Most Result-Oriented Fitness Program.</p>
+            <a href="#" class="hero-btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b" alt="Gym Training">
+            </div>
+            <div class="about-content">
+                <h2>About Our Gym</h2>
+                <p>
+                    We are Indore’s most result-driven fitness center focused on
+                    strength training, fat loss, and muscle building programs.
+                    Our certified trainers help you transform your body in just 90 days.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature">✔ Certified Trainers</div>
+                    <div class="feature">✔ Modern Equipment</div>
+                    <div class="feature">✔ Personal Diet Plans</div>
+                    <div class="feature">✔ 500+ Happy Members</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <h2 class="section-title">Our Programs</h2>
+
+        <div class="services-cards">
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=800&q=80"
+                    alt="Weight Loss">
+                <div class="service-content">
+                    <h3>Weight Loss</h3>
+                    <p>Personalized fat loss programs with diet & cardio planning.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" alt="Muscle Gain">
+                <div class="service-content">
+                    <h3>Muscle Gain</h3>
+                    <p>Strength-based hypertrophy training for maximum growth.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba" alt="Personal Training">
+                <div class="service-content">
+                    <h3>Personal Training</h3>
+                    <p>1-on-1 expert coaching to accelerate your fitness journey.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRANSFORMATION SECTION -->
+    <section class="transformation">
+        <h2 class="section-title">Real Transformations</h2>
+
+        <div class="transform-grid">
+
+            <div class="transform-card">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&h=600&auto=format&fit=crop"
+                    alt="Transformation 1">
+            </div>
+
+            <div class="transform-card">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&h=600&auto=format&fit=crop"
+                    alt="Transformation 2">
+            </div>
+
+            <div class="transform-card">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=600&h=600&auto=format&fit=crop"
+                    alt="Transformation 4">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- /* ================= STATS SECTION ================= */ -->
+    <section class="stats-section">
+        <h2 class="section-title">Our Achievements</h2>
+        <div class="stats-grid">
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="500">0</h2>
+                <p>Happy Members</p>
+                <div class="progress-bar">
+                    <div class="running-line" data-width="100%"></div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="15">0</h2>
+                <p>Certified Trainers</p>
+                <div class="progress-bar">
+                    <div class="running-line" data-width="85%"></div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="98">0</h2>
+                <p>Success Rate</p>
+                <div class="progress-bar">
+                    <div class="running-line" data-width="98%"></div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="12">0</h2>
+                <p>Global Awards</p>
+                <div class="progress-bar">
+                    <div class="running-line" data-width="75%"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- /* ================= PRICING SECTION ================= */ -->
+
+    <section class="pricing">
+        <h2 class="section-title">Membership Plans</h2>
+        <p class="section-subtitle">Choose the plan that fits your goals</p>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Monthly</h3>
+                <div class="price">₹1,999<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>Access to Gym Floor</li>
+                    <li>Locker Room Facility</li>
+                    <li>Basic General Training</li>
+                    <li>1 Diet Consultation</li>
+                </ul>
+                <a href="#" class="pricing-btn">Join Now</a>
+            </div>
+
+            <div class="pricing-card popular">
+                <div class="badge">Most Popular</div>
+                <h3>Quarterly</h3>
+                <div class="price">₹4,999<span>/3 mo</span></div>
+                <ul class="pricing-features">
+                    <li>All Basic Features</li>
+                    <li>Personalized Diet Plan</li>
+                    <li>Yoga & Cardio Access</li>
+                    <li>Monthly Body Analysis</li>
+                    <li>Access to Health Stream</li>
+                </ul>
+                <a href="#" class="pricing-btn">Join Now</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Annual</h3>
+                <div class="price">₹14,999<span>/year</span></div>
+                <ul class="pricing-features">
+                    <li>Everything in Pro</li>
+                    <li>Personal Trainer (2 Sessions)</li>
+                    <li>Supplement Guidance</li>
+                    <li>Free Gym Jersey</li>
+                    <li>2 Months Free Extension</li>
+                </ul>
+                <a href="#" class="pricing-btn">Join Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- /* ================= FULL RESPONSIVE CTA ================= */ -->
+
+    <section class="cta-wrapper">
+        <div class="cta-glass-box">
+            <h2>Ready to Shatter Your Limits?</h2>
+            <p>Experience the ultimate fusion of strength and science. Join our elite squad and get a personalized
+                workout blueprint today.</p>
+            <a href="#" class="cta-glass-btn">Claim Free Pass</a>
+        </div>
+    </section>
+
+    <!-- /* ================= PREMIUM FOOTER ================= */ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Fitness Pro</h3>
+                <p>Indore's premium fitness destination. We focus on real strength and real results.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-box">
+                <h3>Timings</h3>
+                <p>Mon - Sat: 06:00 AM - 10:00 PM</p>
+                <p>Sunday: 08:00 AM - 12:00 PM</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Visit Us</h3>
+                <p>Vijay Nagar, Indore, MP</p>
+                <p>+91 98XXX XXXXX</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fitness Pro. All Rights Reserved.</p>
+            <p>Designed and Developed by <span class="dev-credit">Goutam Bairagi</span></p>
+            <p>Contact No. <span class="dev-credit">8085101915</span></p>
+
+        </div>
+    </footer>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="closeMenu()">✖</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Gyms</a></li>
+            <li><a href="#">Health Stream</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <script>
+        function openMenu() {
+            document.getElementById("sidebar").classList.add("active");
+            document.getElementById("overlay").classList.add("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("sidebar").classList.remove("active");
+            document.getElementById("overlay").classList.remove("active");
+        }
+
+        /* ================= STATS SECTION ================= */
+        const observerOptions = { threshold: 0.2 };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Numbers animation
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 30);
+
+                        const updateCount = () => {
+                            const current = +counter.innerText.replace('+', '').replace('%', '');
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current + increment);
+                                setTimeout(updateCount, 30);
+                            } else {
+                                counter.innerText = target + (target === 98 ? "%" : "+");
+                            }
+                        };
+                        updateCount();
+                    });
+
+                    // Progress line animation
+                    const lines = entry.target.querySelectorAll('.running-line');
+                    lines.forEach(line => {
+                        line.style.width = line.getAttribute('data-width');
+                    });
+
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        statsObserver.observe(document.querySelector('.stats-section'));
+
+    </script>
+
+</body>
+
+</html>
